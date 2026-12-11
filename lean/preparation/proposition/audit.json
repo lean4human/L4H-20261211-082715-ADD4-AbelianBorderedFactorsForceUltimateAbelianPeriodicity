@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite alphabet relabeling preserves all the counts, and the empty alphabet is excluded by the source.",
+      "clause": "alphabet-and-word",
+      "conclusion": "The implication is asserted for each word separately, so its witnesses may depend on that word.",
+      "definitions": "A word assigns one letter of its finite alphabet to each natural position, matching a right-infinite sequence.",
+      "dependencies": "The finite index type and natural numbers suffice to express the input domain without an external statement.",
+      "hypotheses": "The positivity premise represents the nonempty alphabet convention in Section Two.",
+      "nonvacuity": "For a one-letter alphabet the constant word defines a legitimate right-infinite input.",
+      "quantifiers": "Every positive finite alphabet size is quantified before every word over that alphabet.",
+      "scope_and_credit": "Section Two of the four authors’ first arXiv preprint gives the domain convention used by Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range of length zero has no offsets. Positive lengths count from offset zero up to the last included position.",
+      "clause": "letter-counts",
+      "conclusion": "The same count function compares every letter in each pair of consecutive tail blocks.",
+      "definitions": "The cardinality of the filtered range is exactly the number of occurrences of that letter in the factor.",
+      "dependencies": "The count uses the range, filter and cardinality operations imported from Mathlib.",
+      "hypotheses": "The prefix and suffix counts are compared for every alphabet letter, preserving ordinary abelian equivalence.",
+      "nonvacuity": "A one-letter factor contributes one to the count of its letter, so the filter can record genuine occurrences.",
+      "quantifiers": "Each instance counts occurrences of one chosen letter over every offset in its specified interval.",
+      "scope_and_credit": "The introduction and Section Two define ordinary abelian equivalence by counts, including letters absent from a given factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no disjointness bound on the end segments. Natural subtraction is exact because the border length is smaller.",
+      "clause": "proper-border",
+      "conclusion": "Equal per-letter counts make both end segments abelian equivalent and imply the common length used by Lean.",
+      "definitions": "The prefix starts at the factor start and the suffix starts at the factor start plus its length minus the border length.",
+      "dependencies": "The only test for end-segment equality is the explicit cardinality-based count for each letter.",
+      "hypotheses": "The witness must be positive and strictly shorter than the whole factor, making the prefix nonempty and proper.",
+      "nonvacuity": "A constant factor of length two has a valid single-letter border. A factor of length one has no positive proper border.",
+      "quantifiers": "Each eligible factor can have a different border length, and its two end segments agree for every letter.",
+      "scope_and_credit": "The four authors define an abelian border in the introduction using a nonempty proper prefix and an equivalent suffix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint equal to the threshold is included. Increasing a witness to a natural integer preserves the same premise.",
+      "clause": "uniform-threshold",
+      "conclusion": "The threshold statement is the premise of the implication. No threshold is stipulated globally for all words.",
+      "definitions": "A factor is the contiguous interval of the specified length beginning at its chosen natural start.",
+      "dependencies": "The finite segment count and natural order suffice to express the uniformly bounded lengths of unbordered factors.",
+      "hypotheses": "Question One requires abelian borders for every factor whose length is at least the threshold.",
+      "nonvacuity": "For a constant right-infinite word, threshold two guarantees a border at every start and every qualifying length.",
+      "quantifiers": "One threshold is chosen for the word before quantifying all start positions and all factor lengths.",
+      "scope_and_credit": "Question One on PDF page thirteen states the threshold form. Section Five restates it using finitely many distinct unbordered factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prefix may have length zero. Blocks are nonempty, and indices starting at zero are equivalent to the source indexing from one.",
+      "clause": "tail-blocks",
+      "conclusion": "The resulting finite blocks are pairwise abelian equivalent and together cover the entire tail without gaps.",
+      "definitions": "Block starts advance by the common positive period after the prefix. Equal letter counts characterize abelian equivalence.",
+      "dependencies": "The block starts and counts use natural arithmetic and the same filtered-range count as the premise.",
+      "hypotheses": "The witnesses are asserted under the long-factor border premise for the same right-infinite word.",
+      "nonvacuity": "A constant word admits an empty initial prefix and period one, yielding actual consecutive nonempty blocks.",
+      "quantifiers": "There exist a prefix length and one positive period, followed by all pairs of natural block indices and all letters.",
+      "scope_and_credit": "Section Two explicitly calls this ultimate notion abelian periodicity in the terminology used by Question One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An arbitrary finite prefix is permitted and the consequent enforces a positive common length. The antecedent permits overlapping end segments.",
+      "clause": "forward-implication",
+      "conclusion": "The frozen implication runs from abelian-bordered long factors to ultimate abelian periodicity.",
+      "definitions": "Ordinary abelian equivalence is expressed by equality of counts. The target combines that test with strictly proper borders and a common tail-block length.",
+      "dependencies": "The proposition is a single definition importing Mathlib. It makes no use of the upstream declaration refuting Question Two.",
+      "hypotheses": "The hypothesis applies to all contiguous factors from the threshold onward, with each border allowed to depend on its factor.",
+      "nonvacuity": "The constant word and threshold two show that the antecedent is realizable over a nonempty alphabet.",
+      "quantifiers": "For each word on each finite nonempty alphabet, a uniform threshold is the premise and the two tail witnesses are consequent.",
+      "scope_and_credit": "The original four authors ask this direction in Section Seven, Question One. Section Five gives a counterexample to the converse and does not settle the forward direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe8c22ac291f3893d42365ec16c94769d3019488835daa8b9a7f7a33f7f11f0a",
+  "repository": "lean4human/L4H-20261211-082715-ADD4-AbelianBorderedFactorsForceUltimateAbelianPeriodicity",
+  "reviewer_operation": "site-review-EEW6w9UC8Xa9kkwBdzod9E2TN0HXl4U14FfGLoTfi_k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version explicitly poses Question One on PDF page thirteen. Its opening definitions and Section Two supply finite nonempty alphabets, contiguous factors, count-based abelian equivalence, proper borders and ultimate abelian periodicity. The frozen excerpts cover that domain, the single length threshold, each factor’s border, the whole forward implication and the tail witnesses. Section Five states the equivalent finite-unbordered-factor formulation and separates the converse. Question Two has different premises and concerns weak borders. The bilingual publication fields and the frozen English manuscript preserve these distinctions.",
+  "source_digest": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925",
+  "target_id": "proposition"
+}
