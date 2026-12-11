@@ -24,6 +24,30 @@
           "value": "所有足够长的有限因子都有阿贝尔边框，这是一个局部条件。原题问，这是否迫使无限词在去掉某个有限前缀后分解为连续的有限块，且每种字母在各块中的出现次数都相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The prefix of the periodic tail may be empty. A border or tail block cannot be empty. The border must be shorter than the factor and may overlap between the two ends. Using natural thresholds preserves the premise because any larger nonnegative integer threshold also works.",
+        "correspondence": {
+          "conclusion": "After some finite prefix, the word decomposes into consecutive blocks of one common positive length whose counts agree for each letter and each pair of blocks.",
+          "correspondence": "Natural starts enumerate all right-infinite word positions. Filtering the offsets in each finite interval by a selected letter computes its count. The suffix starts at the factor end minus the border length, and the tail blocks advance by the common period.",
+          "definitions": "The introduction defines a border by an abelian-equivalent nonempty proper prefix and suffix. Section Two defines ordinary abelian equivalence by per-letter counts and uses abelian periodicity as shorthand for ultimate abelian periodicity.",
+          "hypotheses": "For each word, a single natural length threshold covers every contiguous factor at every start. Each qualifying factor has its own positive proper border length and equal counts on both ends for every letter.",
+          "reviewer": "site-review-EEW6w9UC8Xa9kkwBdzod9E2TN0HXl4U14FfGLoTfi_k",
+          "scope": "This is the complete Question One over arbitrary finite nonempty alphabets in the first arXiv version. Question Two concerns bounded weak abelian periodicity, geometric hypotheses, and the reverse weak-border direction. Its fixed ternary counterexample has its own entry.",
+          "source_statement": "Question One in Section Seven of the first arXiv version asks whether a uniform lower length threshold for abelian-bordered factors forces abelian periodicity."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the target using finite ranges, filters, cardinality, and natural arithmetic. The fixed refutation of Question Two supplies no premise or conclusion for this target.",
+        "domains": "An alphabet of any positive finite size is represented by a finite index type of that size. Natural numbers enumerate all positions of a right-infinite word, and consecutive finite intervals enumerate its factors.",
+        "evidence": {
+          "audit_sha256": "c79ea9a6dc027f8d522cad4f327c076df917e251dea3be84f267d6048ee973dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe8c22ac291f3893d42365ec16c94769d3019488835daa8b9a7f7a33f7f11f0a"
+        },
+        "nonvacuity": "A constant word on a one-letter alphabet meets the premise with threshold two and border length one at each qualifying factor. A period of one gives a nonempty block decomposition. These witnesses illustrate the allowed domains only.",
+        "preparer": "site-publication-1002d8cf3802542e793ede5d135d013f2e155d3b",
+        "reviewer": "site-review-EEW6w9UC8Xa9kkwBdzod9E2TN0HXl4U14FfGLoTfi_k",
+        "source_sha256": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925",
+        "target_digest": "feb317d141651cd13efee12b947e8ad7b4cce3d10f8904ac009d83144948662b"
+      },
       "source": {
         "authors": [
           "Émilie Charlier",
@@ -37,7 +61,7 @@
         "revision": "1002d8cf3802542e793ede5d135d013f2e155d3b",
         "sha256": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "feb317d141651cd13efee12b947e8ad7b4cce3d10f8904ac009d83144948662b"
     }
   }
