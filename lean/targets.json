@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082715-ADD4-AbelianBorderedFactorsForceUltimateAbelianPeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Sigma$ be a finite nonempty alphabet and $w\\in\\Sigma^\\omega$ a right-infinite word. Suppose there is an integer $C\\geq 0$ such that every finite contiguous factor $v$ of $w$ with $|v|\\geq C$ is abelian bordered. Must $w$ be ultimately abelian periodic?",
+          "title": "Do abelian-bordered long factors force ultimate abelian periodicity?",
+          "value": "A uniform length threshold for abelian borders on all finite factors is a local condition. The question asks whether it forces a decomposition into consecutive blocks with identical letter counts after discarding a finite prefix."
+        },
+        "zh": {
+          "statement": "设 $\\Sigma$ 是任意有限非空字母表，$w\\in\\Sigma^\\omega$ 是一个右无限词。假设存在一个非负整数 $C$，使得 $w$ 的每个长度满足 $|v|\\geq C$ 的有限连续因子 $v$ 都有阿贝尔边框。$w$ 是否必然最终阿贝尔周期？",
+          "title": "长因子都有阿贝尔边框是否蕴含最终阿贝尔周期性？",
+          "value": "所有足够长的有限因子都有阿贝尔边框，这是一个局部条件。原题问，这是否迫使无限词在去掉某个有限前缀后分解为连续的有限块，且每种字母在各块中的出现次数都相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Émilie Charlier",
+          "Tero Harju",
+          "Svetlana Puzynina",
+          "Luca Q. Zamboni"
+        ],
+        "locator": "Section Seven, Question One, PDF page thirteen. See the introduction on PDF page one for abelian borders and Section Two on PDF page two for abelian equivalence and ultimate abelian periodicity.",
+        "path": "README.md",
+        "prior_credit": "Émilie Charlier, Tero Harju, Svetlana Puzynina, and Luca Q. Zamboni posed this question in Abelian bordered factors and periodicity.",
+        "revision": "1002d8cf3802542e793ede5d135d013f2e155d3b",
+        "sha256": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925"
+      },
+      "state": "preparing",
+      "target_digest": "feb317d141651cd13efee12b947e8ad7b4cce3d10f8904ac009d83144948662b"
+    }
+  }
 }
