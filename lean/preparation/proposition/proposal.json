@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Sigma$ be a finite nonempty alphabet and $w\\in\\Sigma^\\omega$ a right-infinite word.",
+      "id": "alphabet-and-word",
+      "lean_fragment": "∀ (k : ℕ), 0 < k → ∀ (w : ℕ → Fin k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For finite words $x$ and $y$ over $\\Sigma$, write $x\\sim_{\\mathrm{ab}}y$ if $|x|_a=|y|_a$ for every $a\\in\\Sigma$, where $|x|_a$ counts occurrences of $a$ in $x$.",
+      "id": "letter-counts",
+      "lean_fragment": "let letterCount (start length : ℕ) (a : Fin k) : ℕ :=\n      ((Finset.range length).filter (fun offset => w (start + offset) = a)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite word $v$ of length $n$ is abelian bordered if there is an integer $m$ with $0<m<n$ such that its prefix and suffix of length $m$ are abelian equivalent. They may overlap.",
+      "id": "proper-border",
+      "lean_fragment": "∃ borderLength : ℕ, 0 < borderLength ∧ borderLength < length ∧\n        ∀ a : Fin k, letterCount start borderLength a =\n          letterCount (start + (length - borderLength)) borderLength a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose there is an integer $C\\geq 0$ such that every finite contiguous factor $v$ of $w$ with $|v|\\geq C$ is abelian bordered.",
+      "id": "uniform-threshold",
+      "lean_fragment": "(∃ C : ℕ, ∀ (start length : ℕ), C ≤ length →\n      ∃ borderLength : ℕ, 0 < borderLength ∧ borderLength < length ∧\n        ∀ a : Fin k, letterCount start borderLength a =\n          letterCount (start + (length - borderLength)) borderLength a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ultimate abelian periodicity means there exist a finite prefix $u$ (possibly empty) and nonempty finite blocks $v_0,v_1,\\ldots$ such that $w=uv_0v_1\\cdots$ and $v_i\\sim_{\\mathrm{ab}}v_j$ for all $i,j\\geq 0$. In particular, the blocks share one positive length.",
+      "id": "tail-blocks",
+      "lean_fragment": "∃ prefixLength period : ℕ, 0 < period ∧\n      ∀ (i j : ℕ) (a : Fin k),\n        letterCount (prefixLength + i * period) period a =\n          letterCount (prefixLength + j * period) period a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Sigma$ be a finite nonempty alphabet and $w\\in\\Sigma^\\omega$ a right-infinite word. Suppose there is an integer $C\\geq 0$ such that every finite contiguous factor $v$ of $w$ with $|v|\\geq C$ is abelian bordered. Must $w$ be ultimately abelian periodic?",
+      "id": "forward-implication",
+      "lean_fragment": "∀ (k : ℕ), 0 < k → ∀ (w : ℕ → Fin k),\n    let letterCount (start length : ℕ) (a : Fin k) : ℕ :=\n      ((Finset.range length).filter (fun offset => w (start + offset) = a)).card\n    (∃ C : ℕ, ∀ (start length : ℕ), C ≤ length →\n      ∃ borderLength : ℕ, 0 < borderLength ∧ borderLength < length ∧\n        ∀ a : Fin k, letterCount start borderLength a =\n          letterCount (start + (length - borderLength)) borderLength a) →\n    ∃ prefixLength period : ℕ, 0 < period ∧\n      ∀ (i j : ℕ) (a : Fin k),\n        letterCount (prefixLength + i * period) period a =\n          letterCount (prefixLength + j * period) period a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1002d8cf3802542e793ede5d135d013f2e155d3b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement represents all finite nonempty alphabets and right-infinite words. It makes the length threshold, proper borders and consecutive equal-count blocks explicit.",
+      "credit": "Émilie Charlier, Tero Harju, Svetlana Puzynina, and Luca Q. Zamboni posed Question One in Section Seven of their 2015 preprint Abelian bordered factors and periodicity.",
+      "motivation": "The authors ask whether ordinary abelian borders on all sufficiently long factors force a fixed block length and shared letter counts after a finite prefix.",
+      "statement": "Let $\\Sigma$ be a finite nonempty alphabet and $w\\in\\Sigma^\\omega$ a right-infinite word. Suppose there is an integer $C\\geq 0$ such that every finite contiguous factor $v$ of $w$ with $|v|\\geq C$ is abelian bordered. Must $w$ be ultimately abelian periodic?",
+      "title": "Do abelian-bordered long factors force ultimate abelian periodicity?"
+    },
+    "zh": {
+      "contribution": "Lean 陈述覆盖所有有限非空字母表及其上的右无限词，并明确统一的因子长度阈值、非空真边框以及尾部连续块的计数条件。",
+      "credit": "Émilie Charlier、Tero Harju、Svetlana Puzynina 和 Luca Q. Zamboni 在二零一五年的预印本《Abelian bordered factors and periodicity》第七节提出问题一。",
+      "motivation": "原作者问，若所有足够长的因子都有普通阿贝尔边框，无限词能否在去掉某个有限前缀后分成等长且逐字母计数相同的连续块。",
+      "statement": "设 $\\Sigma$ 是任意有限非空字母表，$w\\in\\Sigma^\\omega$ 是一个右无限词。假设存在一个非负整数 $C$，使得 $w$ 的每个长度满足 $|v|\\geq C$ 的有限连续因子 $v$ 都有阿贝尔边框。$w$ 是否必然最终阿贝尔周期？",
+      "title": "长因子都有阿贝尔边框是否蕴含最终阿贝尔周期性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082715-ADD4-AbelianBorderedFactorsForceUltimateAbelianPeriodicity",
+  "review_scope": {
+    "boundary_cases": "The prefix of the periodic tail may be empty. A border or tail block cannot be empty. The border must be shorter than the factor and may overlap between the two ends. Using natural thresholds preserves the premise because any larger nonnegative integer threshold also works.",
+    "correspondence": {
+      "conclusion": "After some finite prefix, the word decomposes into consecutive blocks of one common positive length whose counts agree for each letter and each pair of blocks.",
+      "correspondence": "Natural starts enumerate all right-infinite word positions. Filtering the offsets in each finite interval by a selected letter computes its count. The suffix starts at the factor end minus the border length, and the tail blocks advance by the common period.",
+      "definitions": "The introduction defines a border by an abelian-equivalent nonempty proper prefix and suffix. Section Two defines ordinary abelian equivalence by per-letter counts and uses abelian periodicity as shorthand for ultimate abelian periodicity.",
+      "hypotheses": "For each word, a single natural length threshold covers every contiguous factor at every start. Each qualifying factor has its own positive proper border length and equal counts on both ends for every letter.",
+      "reviewer": "site-review-EEW6w9UC8Xa9kkwBdzod9E2TN0HXl4U14FfGLoTfi_k",
+      "scope": "This is the complete Question One over arbitrary finite nonempty alphabets in the first arXiv version. Question Two concerns bounded weak abelian periodicity, geometric hypotheses, and the reverse weak-border direction. Its fixed ternary counterexample has its own entry.",
+      "source_statement": "Question One in Section Seven of the first arXiv version asks whether a uniform lower length threshold for abelian-bordered factors forces abelian periodicity."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the target using finite ranges, filters, cardinality, and natural arithmetic. The fixed refutation of Question Two supplies no premise or conclusion for this target.",
+    "domains": "An alphabet of any positive finite size is represented by a finite index type of that size. Natural numbers enumerate all positions of a right-infinite word, and consecutive finite intervals enumerate its factors.",
+    "nonvacuity": "A constant word on a one-letter alphabet meets the premise with threshold two and border length one at each qualifying factor. A period of one gives a nonempty block decomposition. These witnesses illustrate the allowed domains only.",
+    "preparer": "site-publication-1002d8cf3802542e793ede5d135d013f2e155d3b",
+    "reviewer": "site-review-EEW6w9UC8Xa9kkwBdzod9E2TN0HXl4U14FfGLoTfi_k",
+    "source_sha256": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925",
+    "target_digest": "feb317d141651cd13efee12b947e8ad7b4cce3d10f8904ac009d83144948662b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Émilie Charlier",
+      "Tero Harju",
+      "Svetlana Puzynina",
+      "Luca Q. Zamboni"
+    ],
+    "locator": "Section Seven, Question One, PDF page thirteen. See the introduction on PDF page one for abelian borders and Section Two on PDF page two for abelian equivalence and ultimate abelian periodicity.",
+    "path": "README.md",
+    "prior_credit": "Émilie Charlier, Tero Harju, Svetlana Puzynina, and Luca Q. Zamboni posed this question in Abelian bordered factors and periodicity.",
+    "revision": "1002d8cf3802542e793ede5d135d013f2e155d3b",
+    "sha256": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925"
+  },
+  "source_digest": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925",
+  "sources": {
+    "README.md": {
+      "sha256": "d4298f9172f1a178c642c9abea8ebfa149053a7f778738a9ac4ac932bb4bc925"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 0 < k → ∀ (w : ℕ → Fin k),\n    let letterCount (start length : ℕ) (a : Fin k) : ℕ :=\n      ((Finset.range length).filter (fun offset => w (start + offset) = a)).card\n    (∃ C : ℕ, ∀ (start length : ℕ), C ≤ length →\n      ∃ borderLength : ℕ, 0 < borderLength ∧ borderLength < length ∧\n        ∀ a : Fin k, letterCount start borderLength a =\n          letterCount (start + (length - borderLength)) borderLength a) →\n    ∃ prefixLength period : ℕ, 0 < period ∧\n      ∀ (i j : ℕ) (a : Fin k),\n        letterCount (prefixLength + i * period) period a =\n          letterCount (prefixLength + j * period) period a\n",
+    "state": "preparing",
+    "target_digest": "feb317d141651cd13efee12b947e8ad7b4cce3d10f8904ac009d83144948662b"
+  },
+  "target_id": "proposition"
+}
