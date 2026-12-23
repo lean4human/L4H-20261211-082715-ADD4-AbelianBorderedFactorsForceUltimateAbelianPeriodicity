@@ -247,7 +247,7 @@ lemma nonconstant (s p : ℕ) (hp : 0 < p) (hc : ∀ i, H (s+i*p) = H s) : False
   rcases (show s%2 = 0 ∨ s%2 = 1 by omega) with h|h <;> rw [h] at hh <;> exact (by decide : ¬_) hh
 end Border
 
-/- Equal letter counts force a bounded arithmetic progression of heights to be constant. -/
+/- Equal letter counts force a bounded arithmetic progression of heights to have zero common difference. -/
 namespace Border
 lemma noPeriod (s p : ℕ) (hp : 0 < p)
     (hc : ∀ i j a, count (s+i*p) p a = count (s+j*p) p a) : False := by
